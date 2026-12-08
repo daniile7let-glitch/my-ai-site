@@ -50,17 +50,17 @@ export async function POST(request: Request) {
     }
 
     if (type === 'video') {
-      // 1. Создаем задачу с обязательными параметрами
+      // Создаем задачу с обязательными параметрами согласно документации
       const createRes = await fetch(`${baseUrl}/videos`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
           model: 'agnes-video-2.5-flash', 
           prompt: prompt,
-          size: '720P',
-          mode: 'text',
-          seconds: '5', // Обязательно строка
-          aspect_ratio: '16:9' // Обязательно
+          mode: 'text',       // Обязательный параметр
+          size: '720P',       // Flash-модель поддерживает только 720P
+          seconds: '5',       // Строка, не число
+          aspect_ratio: '16:9'
         }),
       });
       const createData = await createRes.json();
@@ -69,13 +69,12 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: createData.error?.message || 'Ошибка создания видео', raw: createData });
       }
 
-      // 2. Достаем именно video_id
       const videoId = createData.video_id;
       if (!videoId) {
         return NextResponse.json({ error: 'Agnes не вернул video_id', raw: createData });
       }
 
-      // 3. Ждем результат
+      // Ждем результат (максимум 40 попыток по 3 секунды)
       for (let i = 0; i < 40; i++) {
         await new Promise(resolve => setTimeout(resolve, 3000)); 
         const statusRes = await fetch(`https://apihub.agnes-ai.com/agnesapi?video_id=${videoId}&model_name=agnes-video-2.5-flash`, {
