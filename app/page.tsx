@@ -34,120 +34,119 @@ export default function Home() {
     setLoading(false);
   };
 
+  // Встроенные стили для имитации тёмной темы
+  const styles = {
+    container: { display: 'flex', height: '100vh', backgroundColor: '#0d0d0d', color: '#e0e0e0', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', overflow: 'hidden' },
+    sidebar: { width: '260px', borderRight: '1px solid #1f1f1f', display: 'flex', flexDirection: 'column' as const, backgroundColor: '#0d0d0d' },
+    logoArea: { padding: '20px', borderBottom: '1px solid #1f1f1f', display: 'flex', alignItems: 'center', gap: '10px' },
+    logoIcon: { width: '32px', height: '32px', background: 'linear-gradient(135deg, #8b5cf6, #3b82f6)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 'bold' },
+    logoText: { color: 'white', fontWeight: 600, letterSpacing: '0.5px' },
+    newChatBtn: { margin: '20px', padding: '12px', backgroundColor: '#1a1a1a', border: '1px solid #2a2a2a', borderRadius: '8px', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' },
+    historyArea: { flex: 1, padding: '0 20px', fontSize: '12px', color: '#555' },
+    mainArea: { flex: 1, display: 'flex', flexDirection: 'column' as const, position: 'relative' as const },
+    header: { height: '60px', borderBottom: '1px solid #1f1f1f', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px' },
+    tabs: { display: 'flex', gap: '20px' },
+    tab: (isActive: boolean) => ({ fontSize: '14px', fontWeight: 500, paddingBottom: '4px', cursor: 'pointer', color: isActive ? 'white' : '#666', borderBottom: isActive ? '2px solid #8b5cf6' : '2px solid transparent', background: 'none', border: 'none', borderBottomWidth: '2px', borderBottomStyle: 'solid' as const, borderBottomColor: isActive ? '#8b5cf6' : 'transparent' }),
+    chatArea: { flex: 1, overflowY: 'auto' as const, padding: '40px 24px', display: 'flex', flexDirection: 'column' as const, alignItems: 'center' },
+    chatInner: { width: '100%', maxWidth: '800px', display: 'flex', flexDirection: 'column' as const, gap: '24px' },
+    emptyState: { textAlign: 'center' as const, paddingTop: '80px' },
+    emptyIcon: { fontSize: '40px', marginBottom: '20px' },
+    emptyTitle: { fontSize: '24px', color: 'white', fontWeight: 300, marginBottom: '10px' },
+    emptyText: { color: '#666', fontSize: '14px', maxWidth: '400px', margin: '0 auto', lineHeight: 1.5 },
+    resultBox: { backgroundColor: '#141414', border: '1px solid #1f1f1f', borderRadius: '16px', padding: '20px', display: 'flex', gap: '16px' },
+    resultAvatar: { width: '32px', height: '32px', borderRadius: '8px', background: 'linear-gradient(135deg, #8b5cf6, #3b82f6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '12px', flexShrink: 0 },
+    resultText: { flex: 1, color: '#e0e0e0', lineHeight: 1.6, whiteSpace: 'pre-wrap' as const },
+    inputContainer: { padding: '24px', background: 'linear-gradient(0deg, #0d0d0d 50%, transparent)' },
+    inputWrapper: { maxWidth: '800px', margin: '0 auto', position: 'relative' as const, backgroundColor: '#141414', border: '1px solid #2a2a2a', borderRadius: '16px', display: 'flex', alignItems: 'flex-end', padding: '12px' },
+    textarea: { width: '100%', background: 'transparent', border: 'none', color: 'white', fontSize: '16px', resize: 'none' as const, outline: 'none', minHeight: '60px', padding: '8px' },
+    sendBtn: (disabled: boolean) => ({ width: '40px', height: '40px', borderRadius: '10px', border: 'none', cursor: disabled ? 'not-allowed' : 'pointer', background: disabled ? '#2a2a2a' : 'white', color: disabled ? '#666' : 'black', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', flexShrink: 0 }),
+    rightPanel: { width: '280px', borderLeft: '1px solid #1f1f1f', backgroundColor: '#0d0d0d', padding: '24px', display: 'flex', flexDirection: 'column' as const, gap: '24px' },
+    label: { fontSize: '12px', fontWeight: 600, color: '#666', textTransform: 'uppercase' as const, letterSpacing: '1px', marginBottom: '8px', display: 'block' },
+    select: { width: '100%', backgroundColor: '#141414', color: 'white', border: '1px solid #2a2a2a', borderRadius: '8px', padding: '12px', outline: 'none', cursor: 'pointer' },
+    fileUpload: { border: '1px dashed #333', borderRadius: '8px', padding: '16px', textAlign: 'center' as const, cursor: 'pointer', position: 'relative' as const, color: '#888', fontSize: '14px' },
+    statusDot: { width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#22c55e', display: 'inline-block', marginRight: '8px' }
+  };
+
   return (
-    <div className="flex h-screen bg-[#0d0d0d] text-gray-300 font-sans overflow-hidden">
-      
-      {/* Левая панель (История) */}
-      <aside className="w-64 border-r border-[#1f1f1f] flex flex-col hidden md:flex">
-        <div className="p-4 border-b border-[#1f1f1f] flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-blue-500 rounded-lg flex items-center justify-center text-white font-bold">S</div>
-          <span className="text-white font-semibold tracking-wide">SYNTAX CLONE</span>
+    <div style={styles.container}>
+      {/* Левая панель */}
+      <aside style={styles.sidebar} className="hidden md:flex">
+        <div style={styles.logoArea}>
+          <div style={styles.logoIcon}>S</div>
+          <span style={styles.logoText}>SYNTAX CLONE</span>
         </div>
-        <div className="p-4">
-          <button 
-            onClick={() => { setResult(null); setPrompt(''); }}
-            className="w-full py-2.5 bg-[#1a1a1a] hover:bg-[#222] border border-[#2a2a2a] rounded-lg text-sm text-white transition-colors flex items-center justify-center gap-2"
-          >
-            <span>+</span> Новый чат
-          </button>
-        </div>
-        <div className="flex-1 overflow-y-auto px-4 space-y-2">
-          <div className="text-xs text-gray-500 px-2 py-1">История пуста</div>
-        </div>
+        <button style={styles.newChatBtn} onClick={() => { setResult(null); setPrompt(''); }}>
+          + Новый чат
+        </button>
+        <div style={styles.historyArea}>История пуста</div>
       </aside>
 
-      {/* Центральная область */}
-      <main className="flex-1 flex flex-col relative">
-        <header className="h-14 border-b border-[#1f1f1f] flex items-center justify-between px-6 bg-[#0d0d0d]/80 backdrop-blur-sm z-10">
-          <div className="flex gap-4">
-            <button 
-              onClick={() => setMode('chat')}
-              className={`text-sm font-medium pb-1 transition-colors ${mode === 'chat' ? 'text-white border-b-2 border-purple-500' : 'text-gray-500 hover:text-gray-300'}`}
-            >
-              Чат (LLM)
-            </button>
-            <button 
-              onClick={() => setMode('image')}
-              className={`text-sm font-medium pb-1 transition-colors ${mode === 'image' ? 'text-white border-b-2 border-purple-500' : 'text-gray-500 hover:text-gray-300'}`}
-            >
-              Изображения
-            </button>
+      {/* Центральная часть */}
+      <main style={styles.mainArea}>
+        <header style={styles.header}>
+          <div style={styles.tabs}>
+            <button style={styles.tab(mode === 'chat')} onClick={() => setMode('chat')}>Чат (LLM)</button>
+            <button style={styles.tab(mode === 'image')} onClick={() => setMode('image')}>Изображения</button>
           </div>
-          <div className="text-xs text-gray-500">Agnes API</div>
+          <div style={{ fontSize: '12px', color: '#666' }}>Agnes API</div>
         </header>
 
-        <div className="flex-1 overflow-y-auto p-6 flex flex-col items-center">
-          <div className="w-full max-w-3xl space-y-6">
+        <div style={styles.chatArea}>
+          <div style={styles.chatInner}>
             {!result && !loading && (
-              <div className="text-center py-20 space-y-4">
-                <div className="w-16 h-16 mx-auto bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl flex items-center justify-center text-3xl">✨</div>
-                <h2 className="text-2xl text-white font-light">Чем я могу помочь?</h2>
-                <p className="text-gray-500 text-sm max-w-md mx-auto">
-                  Выберите модель в правой панели, напишите запрос и нажмите Enter. 
-                  Поддерживается генерация картинок и текста.
-                </p>
+              <div style={styles.emptyState}>
+                <div style={styles.emptyIcon}>✨</div>
+                <h2 style={styles.emptyTitle}>Чем я могу помочь?</h2>
+                <p style={styles.emptyText}>Выберите модель в правой панели, напишите запрос и нажмите Enter. Поддерживается генерация картинок и текста.</p>
               </div>
             )}
 
             {result && mode === 'image' && result.data?.[0]?.url && (
-              <div className="bg-[#141414] border border-[#1f1f1f] rounded-2xl p-2">
-                <img src={result.data[0].url} alt="result" className="max-w-full rounded-xl" />
+              <div style={{ ...styles.resultBox, padding: '8px' }}>
+                <img src={result.data[0].url} alt="result" style={{ maxWidth: '100%', borderRadius: '12px' }} />
               </div>
             )}
-            
+
             {result && mode === 'chat' && result.choices?.[0]?.message?.content && (
-              <div className="flex gap-4">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white text-sm shrink-0">
-                  AI
-                </div>
-                <div className="flex-1 bg-[#141414] border border-[#1f1f1f] rounded-2xl p-5 text-gray-200 leading-relaxed whitespace-pre-wrap">
-                  {result.choices[0].message.content}
-                </div>
+              <div style={styles.resultBox}>
+                <div style={styles.resultAvatar}>AI</div>
+                <div style={styles.resultText}>{result.choices[0].message.content}</div>
               </div>
             )}
 
             {result && result.error && (
-              <div className="bg-red-900/20 border border-red-900/50 text-red-400 p-4 rounded-xl">
+              <div style={{ ...styles.resultBox, backgroundColor: 'rgba(220, 38, 38, 0.1)', borderColor: 'rgba(220, 38, 38, 0.3)', color: '#f87171' }}>
                 {result.error}
               </div>
             )}
           </div>
         </div>
 
-        {/* Поле ввода */}
-        <div className="p-6 bg-gradient-to-t from-[#0d0d0d] to-transparent">
-          <div className="max-w-3xl mx-auto relative bg-[#141414] border border-[#2a2a2a] rounded-2xl focus-within:border-purple-500 transition-colors shadow-2xl">
+        <div style={styles.inputContainer}>
+          <div style={styles.inputWrapper}>
             <textarea
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder={mode === 'chat' ? 'Спросите что-нибудь...' : 'Опишите изображение...'}
-              className="w-full h-24 bg-transparent text-white p-4 resize-none outline-none placeholder-gray-600"
+              style={styles.textarea}
+              rows={2}
             />
-            <div className="absolute bottom-3 right-3 flex items-center gap-2">
-              <span className="text-xs text-gray-600">Enter для отправки</span>
-              <button
-                onClick={generate}
-                disabled={loading || !prompt}
-                className={`p-2 rounded-lg transition-all ${
-                  loading || !prompt ? 'bg-[#2a2a2a] text-gray-600' : 'bg-white text-black hover:bg-gray-200'
-                }`}
-              >
-                {loading ? '...' : '→'}
-              </button>
-            </div>
+            <button 
+              onClick={generate} 
+              disabled={loading || !prompt}
+              style={styles.sendBtn(loading || !prompt)}
+            >
+              {loading ? '...' : '→'}
+            </button>
           </div>
         </div>
       </main>
 
-      {/* Правая панель (Настройки) */}
-      <aside className="w-72 border-l border-[#1f1f1f] bg-[#0d0d0d] p-4 hidden lg:flex flex-col gap-6">
+      {/* Правая панель */}
+      <aside style={styles.rightPanel} className="hidden lg:flex">
         <div>
-          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 block">Выбор модели</label>
-          <select 
-            value={model} 
-            onChange={(e) => setModel(e.target.value)} 
-            className="w-full bg-[#141414] text-white border border-[#2a2a2a] rounded-lg px-3 py-2.5 outline-none focus:border-purple-500 transition-colors"
-          >
+          <label style={styles.label}>Выбор модели</label>
+          <select value={model} onChange={(e) => setModel(e.target.value)} style={styles.select}>
             <option value="claude">Claude 3.5 Sonnet</option>
             <option value="gpt">ChatGPT 4o</option>
             <option value="deepseek">DeepSeek Coder</option>
@@ -157,28 +156,18 @@ export default function Home() {
 
         {mode === 'image' && (
           <div>
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 block">Референс</label>
-            <div className="border border-dashed border-[#333] rounded-lg p-4 text-center hover:border-purple-500 transition-colors cursor-pointer relative">
-              <input 
-                type="file" 
-                accept="image/*" 
-                onChange={handleFileChange} 
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-              />
-              <span className="text-sm text-gray-400">
-                {imageBase64 ? '✅ Файл загружен' : 'Нажмите, чтобы загрузить'}
-              </span>
+            <label style={styles.label}>Референс</label>
+            <div style={styles.fileUpload}>
+              <input type="file" accept="image/*" onChange={handleFileChange} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer' }} />
+              {imageBase64 ? '✅ Файл загружен' : 'Нажмите, чтобы загрузить'}
             </div>
           </div>
         )}
 
-        <div className="mt-auto pt-4 border-t border-[#1f1f1f]">
-          <div className="flex items-center gap-2 text-xs text-gray-500">
-            <div className="w-2 h-2 rounded-full bg-green-500"></div>
-            Система активна
-          </div>
+        <div style={{ marginTop: 'auto', paddingTop: '20px', borderTop: '1px solid #1f1f1f', fontSize: '12px', color: '#666' }}>
+          <span style={styles.statusDot}></span> Система активна
         </div>
       </aside>
     </div>
   );
-}
+} 
