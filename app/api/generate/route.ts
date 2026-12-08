@@ -51,20 +51,22 @@ export async function POST(request: Request) {
         body: JSON.stringify({ 
           model: 'agnes-video-2.5-flash', 
           prompt: prompt,
-          mode: 'text',        // ОБЯЗАТЕЛЬНО
-          size: '720P',        // ТОЛЬКО 720P
-          seconds: '5',        // СТРОКА
-          aspect_ratio: '16:9'
+          mode: 'text',
+          size: '720P',
+          seconds: '5',
+          aspect_ratio: '16:9',
+          n: 1
         }),
       });
       const createData = await createRes.json();
       
-      // ВОТ ГЛАВНОЕ: показываем реальный ответ Agnes
+      // Если очередь переполнена — это не ошибка, просто ждём
+      if (createData.error?.code === 'video_queue_full' || createRes.status === 503) {
+        return NextResponse.json({ error: 'Очередь видео переполнена. Подождите 1-2 минуты и попробуйте снова.' });
+      }
+
       if (!createRes.ok) {
-        return NextResponse.json({ 
-          error: 'Agnes отклонил видео', 
-          detail: createData 
-        });
+        return NextResponse.json({ error: createData.error?.message || 'Ошибка создания видео', detail: createData });
       }
 
       const videoId = createData.video_id;
@@ -85,4 +87,3 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Ошибка соединения' }, { status: 500 });
   }
 } 
-      
